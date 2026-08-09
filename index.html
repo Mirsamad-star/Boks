@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BOXING MANAGER</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>🥊 BOXING MANAGER</h1>
+        <p>Musobaqa boshqaruv tizimi</p>
+    </div>
+
+    <button class="clear-btn" onclick="clearAll()">
+        🗑 Tozalash
+    </button>
+</header>
+
+
+<main class="container">
+
+    <!-- STATISTIKA -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>🥊</span>
+            <div>
+                <b id="fighterCount">0</b>
+                <small>Bokschilar</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>⚔️</span>
+            <div>
+                <b id="fightCount">0</b>
+                <small>Janglar</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>🏆</span>
+            <div>
+                <b id="finishedCount">0</b>
+                <small>Tugagan</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>⏳</span>
+            <div>
+                <b id="waitingCount">0</b>
+                <small>Kutilmoqda</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- BOKSCHI QO'SHISH -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+            <h2>➕ Bokschi qo‘shish</h2>
+            <span>Yangi ishtirokchi</span>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="input-box">
+                <label>Ism familiya</label>
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Masalan: Ali Valiyev"
+                >
+            </div>
+
+            <div class="input-box">
+                <label>Yosh</label>
+                <input
+                    id="age"
+                    type="number"
+                    placeholder="18"
+                >
+            </div>
+
+            <div class="input-box">
+                <label>Vazn (kg)</label>
+                <input
+                    id="weight"
+                    type="number"
+                    placeholder="60"
+                >
+            </div>
+
+            <div class="input-box">
+                <label>Tuman</label>
+
+                <select id="district">
+
+                    <option value="">
+                        Tumanni tanlang
+                    </option>
+
+                    <option>Chilonzor</option>
+                    <option>Yunusobod</option>
+                    <option>Mirzo Ulug‘bek</option>
+                    <option>Yakkasaroy</option>
+                    <option>Shayxontohur</option>
+                    <option>Olmazor</option>
+                    <option>Uchtepa</option>
+                    <option>Sergeli</option>
+                    <option>Bektemir</option>
+                    <option>Yashnobod</option>
+                    <option>Mirabad</option>
+                    <option>Yangihayot</option>
+
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label>Klub</label>
+
+                <input
+                    id="club"
+                    type="text"
+                    placeholder="Masalan: Champion"
+                >
+            </div>
+
+            <div class="color-box">
+
+                <label>Forma rangi</label>
+
+                <div class="colors">
+
+                    <button
+                        id="redOption"
+                        class="color red active"
+                        onclick="selectColor('red')"
+                    >
+                        🔴 Qizil
+                    </button>
+
+                    <button
+                        id="blueOption"
+                        class="color blue"
+                        onclick="selectColor('blue')"
+                    >
+                        🔵 Ko‘k
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="add-btn" onclick="addFighter()">
+            ➕ Bokschini qo‘shish
+        </button>
+
+    </section>
+
+
+    <!-- BOKSCHILAR -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+            <h2>👥 Bokschilar</h2>
+        </div>
+
+        <div class="filters">
+
+            <input
+                id="search"
+                type="text"
+                placeholder="🔎 Bokschini qidirish..."
+                oninput="renderAll()"
+            >
+
+            <select
+                id="weightFilter"
+                onchange="renderAll()"
+            >
+                <option value="">
+                    Barcha vaznlar
+                </option>
+            </select>
+
+            <select
+                id="districtFilter"
+                onchange="renderAll()"
+            >
+                <option value="">
+                    Barcha tumanlar
+                </option>
+            </select>
+
+        </div>
+
+        <div id="fighters" class="fighters-list"></div>
+
+    </section>
+
+
+    <!-- JUFTLASHTIRISH -->
+
+    <section class="panel pairing">
+
+        <div class="panel-title">
+            <div>
+                <h2>⚔️ Janglarni juftlashtirish</h2>
+                <span>Bir xil vazndagi bokschilar</span>
+            </div>
+
+            <button
+                class="generate-btn"
+                onclick="generateFights()"
+            >
+                ⚡ Juftlashtirish
+            </button>
+        </div>
+
+        <div id="fights" class="fights-list"></div>
+
+    </section>
+
+</main>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
